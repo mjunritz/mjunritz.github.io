@@ -9,6 +9,93 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .project-card--interactive {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card--interactive:hover,
+        .project-card--interactive:focus-visible {
+            transform: translateY(-3px);
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .project-modal[hidden] {
+            display: none;
+        }
+
+        .project-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.72);
+        }
+
+        .project-modal__dialog {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .project-modal__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-modal__close {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: inherit;
+            cursor: pointer;
+            font-size: 1.25rem;
+            line-height: 1;
+            padding: 0.35rem 0.65rem;
+        }
+
+        .project-modal__list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .project-modal__item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .project-modal__link {
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .project-modal__link:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
 
@@ -81,7 +168,7 @@
                         <span class="project-tag">Full-Stack / UI/UX</span>
                         <h3>E-Commerce & Analytics Dashboard</h3>
                         <p>Designed and developed a comprehensive web application featuring smooth shopping flows and a robust admin dashboard for tracking inventory and metrics.</p>
-                        <p class="tech-used">PHP &bull; MySQL &bull; JavaScript &bull; Figma</p>
+                        <p class="tech-used">PHP • MySQL • JavaScript • Figma</p>
                     </div>
                 </div>
 
@@ -91,23 +178,71 @@
                         <span class="project-tag">Game Dev / Interaction</span>
                         <h3>Interactive Game Prototypes</h3>
                         <p>Built 2D/3D game mechanics and fully tailored interactive HUDs in Godot and Unity, focusing heavily on tactile user interface design.</p>
-                        <p class="tech-used">Godot &bull; Unity &bull; C# &bull; Photoshop</p>
+                        <p class="tech-used">Godot • Unity • C# • Photoshop</p>
                     </div>
                 </div>
 
-                <!-- Project 3 -->
-                <div class="project-card">
+                <!-- Project 3 (Clickable Modal Trigger) -->
+                <div
+                    class="project-card project-card--interactive"
+                    id="digitization-project-card"
+                    role="button"
+                    tabindex="0"
+                    aria-haspopup="dialog"
+                    aria-controls="digitization-modal"
+                    aria-label="Open attached projects for Digitization and Records Management"
+                >
                     <div class="project-info">
                         <span class="project-tag">Systems / Security</span>
                         <h3>Digitization & Records Management</h3>
                         <p>A secure database structure built to transition bulk physical records into digitized, searchable assets while maintaining strict compliance data security.</p>
-                        <p class="tech-used">Python &bull; SQL &bull; Database Security</p>
+                        <p class="tech-used">Python • SQL • Database Security</p>
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
+
+    <!-- Attached Projects Modal for Digitization & Records Management -->
+    <div
+        class="project-modal"
+        id="digitization-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="digitization-modal-title"
+        hidden
+    >
+        <div class="project-modal__dialog">
+            <div class="project-modal__header">
+                <div>
+                    <span class="project-tag">Systems / Security</span>
+                    <h3 id="digitization-modal-title">Digitization & Records Management</h3>
+                </div>
+                <button
+                    type="button"
+                    class="project-modal__close"
+                    id="close-digitization-modal"
+                    aria-label="Close modal"
+                >×</button>
+            </div>
+            <p>Attached project files and views:</p>
+            <ul class="project-modal__list">
+                <li class="project-modal__item">
+                    <div>
+                        <strong>HRIS Login Page</strong>
+                        <div class="tech-used">HRIS/login page/login.html</div>
+                    </div>
+                    <a
+                        href="HRIS/login%20page/login.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-modal__link"
+                    >Open File →</a>
+                </li>
+            </ul>
+        </div>
+    </div>
 
     <!-- Experience Section -->
     <section id="experience" class="exp-section">
@@ -152,10 +287,57 @@
             <a href="mailto:your.email@example.com" class="btn-primary">your.email@example.com</a>
             
             <div class="footer-bottom">
-                <p>&copy; 2026 Junritz Maalam. Built with HTML & CSS.</p>
+                <p>© 2026 Junritz Maalam. Built with HTML & CSS.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const triggerCard = document.getElementById('digitization-project-card');
+            const modal = document.getElementById('digitization-modal');
+            const closeBtn = document.getElementById('close-digitization-modal');
+            let lastFocusedElement = null;
+
+            function openModal() {
+                lastFocusedElement = document.activeElement;
+                modal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+
+            function closeModal() {
+                modal.hidden = true;
+                document.body.style.overflow = '';
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                    lastFocusedElement.focus();
+                }
+            }
+
+            triggerCard.addEventListener('click', openModal);
+
+            triggerCard.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openModal();
+                }
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !modal.hidden) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
