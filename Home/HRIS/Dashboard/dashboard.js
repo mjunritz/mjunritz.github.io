@@ -1,7 +1,7 @@
 import { createSidebarController, getMenuForRole } from "../Sidebar/sidebar.js";
 
 const XML_DB_URL = "./database.xml";
-const LOGIN_URL = "/Login Page/login.html";
+const LOGIN_URL = "../Login Page/login.html";
 
 const sidebarMount =
   document.getElementById("sidebarMount") || document.getElementById("sidebar-mount");

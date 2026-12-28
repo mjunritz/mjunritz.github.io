@@ -7,6 +7,22 @@ const passwordInput = document.getElementById("password");
 const submitBtn = document.getElementById("submit-btn");
 const errorBox = document.getElementById("error-box");
 
+function getActiveSessionUser() {
+  for (const store of [sessionStorage, localStorage]) {
+    try {
+      const raw = store?.getItem("eval_user");
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && (parsed.id || parsed.email || parsed.role)) {
+        return parsed;
+      }
+    } catch {
+      // Ignore malformed JSON
+    }
+  }
+  return null;
+}
+
 function showError(message) {
   errorBox.textContent = message;
   errorBox.classList.add("visible");
@@ -45,7 +61,18 @@ async function fetchUsersFromXml() {
   }));
 }
 
-form.addEventListener("submit", async (event) => {
+// If already signed in, skip login page (replace so Back doesn't return here)
+if (getActiveSessionUser()) {
+  window.location.replace(DASHBOARD_URL);
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && getActiveSessionUser()) {
+    window.location.replace(DASHBOARD_URL);
+  }
+});
+
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError();
 
@@ -81,7 +108,7 @@ form.addEventListener("submit", async (event) => {
     };
 
     sessionStorage.setItem("eval_user", JSON.stringify(sessionUser));
-    window.location.assign(DASHBOARD_URL);
+    window.location.replace(DASHBOARD_URL);
   } catch (err) {
     showError(
       "Unable to load database.xml. Make sure you opened login.html via VS Code Live Server."
