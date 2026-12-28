@@ -14,7 +14,7 @@ const OVERVIEW_ITEM = {
 export const ROLE_MENUS = {
   hr: [
     OVERVIEW_ITEM,
-    { id: "evaluation_form", label: "Evaluation Form", title: "Staff Evaluation Form", href: "Evaluation Page/evaluation.html" },
+    { id: "evaluation_form", label: "Evaluation Form", title: "Staff Evaluation Form", href: "Evaluation Page/Index.html" },
     { id: "notices_of_decision", label: "Notices of Decision", title: "Notices of Decision", href: "Notice of Decision/NoticeOfDecision.html" },
     { id: "purchase_request", label: "Purchase Request", title: "Purchase Requests", href: "Purchase Request/PurchaseRequest.html" },
     { id: "activity_proposals", label: "Activity Proposals", title: "Activity Proposals", href: "Activity Proposals/ActivityProposals.html" },
@@ -23,7 +23,7 @@ export const ROLE_MENUS = {
   upper_management: [
     OVERVIEW_ITEM,
     { id: "reviews", label: "Organization Reviews", title: "Finalized Evaluation PDFs", href: "Evaluation PDFs/OrganizationReviews.html" },
-    { id: "evaluation_form", label: "Evaluation Form", title: "Staff Evaluation Form", href: "Evaluation Page/evaluation.html" },
+    { id: "evaluation_form", label: "Evaluation Form", title: "Staff Evaluation Form", href: "Evaluation Page/Index.html" },
     { id: "notices_of_decision", label: "Notices of Decision", title: "Notices of Decision", href: "Notice of Decision/NoticeOfDecision.html" },
     { id: "purchase_request", label: "Purchase Request", title: "Purchase Requests", href: "Purchase Request/PurchaseRequest.html" },
     { id: "activity_proposals", label: "Activity Proposals", title: "Activity Proposals", href: "Activity Proposals/ActivityProposals.html" },
