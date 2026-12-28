@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Notice of Decision</title>
+  <link rel="stylesheet" href="./NoticeOfDecision.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <div class="main-content">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="action-btn" id="sidebarToggleBtn" aria-expanded="true">
+            Toggle Menu
+          </button>
+          <span class="toolbar-title">HR Notice of Decision — Fillable &amp; Printable Form</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="action-btn" id="resetBtn">Clear Fields</button>
+          <button type="button" class="action-btn primary" id="printBtn">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <form class="sheet" id="noticeForm">
+        <div class="doc-header">
+          <div>
+            <input
+              type="text"
+              class="org-input"
+              value="Company / Organization Name"
+              aria-label="Organization Name"
+            />
+            <input
+              type="text"
+              class="org-sub-input"
+              value="Human Resources Department • Confidential Record"
+              aria-label="Department Subtitle"
+            />
+          </div>
+          <span class="badge">Confidential • HR</span>
+        </div>
+
+        <h1>Notice of Decision</h1>
+        <p class="doc-subtitle">
+          Formal communication of administrative findings and outcome following HR review or inquiry.
+        </p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="empName">Employee Full Name</label>
+            <input id="empName" type="text" placeholder="e.g., Jordan Reyes" />
+          </div>
+          <div class="field">
+            <label for="empId">Employee ID</label>
+            <input id="empId" type="text" placeholder="e.g., EMP-1048" />
+          </div>
+          <div class="field">
+            <label for="jobTitle">Job Title &amp; Department</label>
+            <input id="jobTitle" type="text" placeholder="e.g., Operations Specialist — Logistics" />
+          </div>
+          <div class="field">
+            <label for="noticeDate">Date of Notice</label>
+            <input id="noticeDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="caseRef">Case / Reference Number</label>
+            <input id="caseRef" type="text" placeholder="e.g., HR-2026-084" />
+          </div>
+          <div class="field">
+            <label for="hearingDate">Meeting / Hearing Date (if applicable)</label>
+            <input id="hearingDate" type="date" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">1. Background &amp; Allegations / Issues Reviewed</div>
+          <div class="field">
+            <label for="backgroundText">Summary of incident, policy review, or notice to explain</label>
+            <textarea
+              id="backgroundText"
+              placeholder="Describe the relevant dates, company policies or standards reviewed, and the employee's explanation or response..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2. Findings</div>
+          <div class="field">
+            <label for="findingsText">Evaluation of facts, documentation, and responses</label>
+            <textarea
+              id="findingsText"
+              placeholder="State the factual findings based on available records, interviews, and information provided during the process..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="decision-box">
+          <div class="section-title" style="border-bottom: none; margin-bottom: 8px; padding-bottom: 0;">
+            3. Decision &amp; Outcome
+          </div>
+          <div class="decision-options" role="radiogroup" aria-label="Decision Type">
+            <label class="radio-pill">
+              <input type="radio" name="decisionType" value="No Action / Dismissed" checked />
+              No Action / Case Closed
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="decisionType" value="Written Warning" />
+              Written Warning
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="decisionType" value="Final Written Warning / PIP" />
+              Final Warning / Action Plan
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="decisionType" value="Suspension" />
+              Suspension
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="decisionType" value="Termination" />
+              Termination of Employment
+            </label>
+          </div>
+
+          <div class="grid-2" style="background: #ffffff; margin-bottom: 12px; padding: 12px 14px;">
+            <div class="field">
+              <label for="effectiveDate">Effective Date</label>
+              <input id="effectiveDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="appealInfo">Appeal / Review Window (if applicable)</label>
+              <input id="appealInfo" type="text" placeholder="e.g., Within 5 business days to HR Director" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="decisionDetails">Decision Rationale, Conditions, or Next Steps</label>
+            <textarea
+              id="decisionDetails"
+              placeholder="Detail the specific decision, expectations, duration of disciplinary measure, or final pay/benefits instructions..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="ack-box">
+          <div class="section-title" style="border-bottom: none; margin-bottom: 6px; padding-bottom: 0;">
+            4. Acknowledgment of Receipt
+          </div>
+          <p class="ack-note">
+            Signature below confirms receipt of this Notice of Decision. Signing does not necessarily indicate
+            agreement with its contents.
+          </p>
+
+          <div class="sig-grid">
+            <div class="sig-block">
+              <label for="issuerName">Issued By (HR / Management Representative)</label>
+              <input id="issuerName" type="text" placeholder="Full Name &amp; Title" />
+              <div class="sig-line"></div>
+              <span class="sig-caption">Signature &amp; Date</span>
+            </div>
+
+            <div class="sig-block">
+              <label for="ackName">Acknowledged By (Employee)</label>
+              <input id="ackName" type="text" placeholder="Employee Full Name" />
+              <div class="sig-line"></div>
+              <span class="sig-caption">Signature &amp; Date (or note if declined/sent via email)</span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createSidebarController } from "../Sidebar/sidebar.js";
+
+    // Infer "/HRIS" if hosted under a subfolder (e.g., "/my-app/HRIS/Notice of Decision/NoticeOfDecision.html"),
+    // or keep "" when "/HRIS" is already at the domain root.
+    const pathname = decodeURIComponent(window.location.pathname);
+    const hrisMatch = pathname.match(/^(.*?\/HRIS)(?:\/|$)/i);
+    const basePath = hrisMatch && hrisMatch[1] !== "/HRIS" ? hrisMatch[1] : "";
+
+    const sidebar = createSidebarController({
+      mountEl: document.getElementById("sidebarMount"),
+      toggleBtnEl: document.getElementById("sidebarToggleBtn"),
+      activeNavId: "notices_of_decision",
+      basePath,
+    });
+
+    // Load signed-in user if stored in sessionStorage; default to "hr" for standalone testing
+    let sessionUser = null;
+    try {
+      sessionUser = JSON.parse(sessionStorage.getItem("eval_user") || "null");
+    } catch {
+      sessionUser = null;
+    }
+
+    sidebar.setUser(
+      sessionUser || {
+        name: "HR Administrator",
+        email: "hr@company.local",
+        role: "hr",
+      }
+    );
+
+    const today = new Date().toISOString().split("T")[0];
+    const noticeDateInput = document.getElementById("noticeDate");
+    if (noticeDateInput && !noticeDateInput.value) {
+      noticeDateInput.value = today;
+    }
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Clear all entered fields on this Notice of Decision?")) {
+        document.getElementById("noticeForm").reset();
+        if (noticeDateInput) {
+          noticeDateInput.value = today;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

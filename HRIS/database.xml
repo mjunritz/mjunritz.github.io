@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evaluationPortal>
+  <users>
+    <user id="USR-01" staffId="EMP-104" role="staff">
+      <name>Maria Santos</name>
+      <email>staff.test@company.com</email>
+      <password>ChangeMe123!</password>
+      <department>Operations</department>
+    </user>
+    <user id="USR-02" staffId="EMP-201" role="supervisor">
+      <name>Daniel Cruz</name>
+      <email>supervisor.test@company.com</email>
+      <password>ChangeMe123!</password>
+      <department>Operations</department>
+    </user>
+    <user id="USR-03" staffId="EMP-010" role="hr">
+      <name>Hannah Lim</name>
+      <email>hr.test@company.com</email>
+      <password>ChangeMe123!</password>
+      <department>Human Resources</department>
+    </user>
+    <user id="USR-04" staffId="EMP-002" role="upper_management">
+      <name>Rafael Mendoza</name>
+      <email>exec.test@company.com</email>
+      <password>ChangeMe123!</password>
+      <department>Executive</department>
+    </user>
+  </users>
+
+  <evaluations>
+    <evaluation id="REV-2026-088" timing="current" status="finalized">
+      <staffId>EMP-104</staffId>
+      <staffName>Maria Santos</staffName>
+      <department>Operations</department>
+      <supervisor>Daniel Cruz</supervisor>
+      <cycle>2026 Annual Review</cycle>
+      <updatedAt>2026-12-20</updatedAt>
+      <overallScore>4.33 / 5.00</overallScore>
+      <summary>Strong execution throughout 2026; ready to mentor junior coordinators.</summary>
+    </evaluation>
+
+    <evaluation id="REV-2025-210" timing="past" status="finalized">
+      <staffId>EMP-104</staffId>
+      <staffName>Maria Santos</staffName>
+      <department>Operations</department>
+      <supervisor>Daniel Cruz</supervisor>
+      <cycle>2025 Annual Review</cycle>
+      <updatedAt>2025-12-18</updatedAt>
+      <overallScore>4.10 / 5.00</overallScore>
+      <summary>Consistent delivery on routine tasks and clear team handoffs.</summary>
+    </evaluation>
+
+    <evaluation id="REV-2026-091" timing="current" status="draft">
+      <staffId>EMP-119</staffId>
+      <staffName>Liam Reyes</staffName>
+      <department>Operations</department>
+      <supervisor>Daniel Cruz</supervisor>
+      <cycle>2026 Annual Review</cycle>
+      <updatedAt>2026-12-22</updatedAt>
+      <overallScore>3.80 / 5.00</overallScore>
+      <summary>Draft review in progress for 2026 cycle.</summary>
+    </evaluation>
+  </evaluations>
+</evaluationPortal>

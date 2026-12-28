@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview — HRIS</title>
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+
+    <main id="mainContent" class="main-area main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div>
+            <p id="role-subtitle" class="eyebrow">Workspace Overview</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+        </div>
+        <div id="user-summary" class="user-meta"></div>
+      </header>
+
+      <!-- Calm Executive Snapshot -->
+      <section class="summary-strip" aria-label="Key Metrics">
+        <div class="stat-item">
+          <span class="stat-label">Pending Action</span>
+          <strong id="stat-pending" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Completed This Month</span>
+          <strong id="stat-completed-month" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Current Cycle Reviews</span>
+          <strong id="stat-current-cycle" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Visible Records</span>
+          <strong id="stat-total-records" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Focused Notifications Panel -->
+      <section id="notifications-panel" class="panel" aria-label="System Notifications">
+        <div class="panel-header">
+          <div>
+            <h2 id="notifications-title">Notifications &amp; Attention Items</h2>
+            <p id="notifications-subtitle" class="panel-subtitle">
+              Key items requiring awareness for your role.
+            </p>
+          </div>
+        </div>
+        <ul id="notifications-list" class="notice-list"></ul>
+      </section>
+
+      <!-- Primary Review Records -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="section-title">Past &amp; Current Reviews</h2>
+          <div class="controls">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search staff or cycle..."
+            />
+            <select id="cycle-filter" aria-label="Filter by review timing">
+              <option value="all">All Reviews (Past &amp; Current)</option>
+              <option value="current">Current Review</option>
+              <option value="past">Past Reviews</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="content-area"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

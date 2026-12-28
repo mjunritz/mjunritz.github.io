@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./login.css" />
+</head>
+<body>
+  <main class="login-card">
+    <header class="login-header">
+      <h1>HRIS</h1>
+      <p>Sign in.</p>
+    </header>
+
+    <div id="error-box" class="alert" role="alert" aria-live="polite"></div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">User ID</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="name@company.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button id="submit-btn" type="submit">Sign In</button>
+    </form>
+
+    <p class="helper-note">
+      Access to past and current evaluation PDFs depends on your assigned role.
+    </p>
+  </main>
+
+  <script src="./login.js"></script>  
+</body>
+</html>
